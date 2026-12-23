@@ -2648,7 +2648,7 @@
   "game": "pokemon",
   "set_key": "plf-eevee",
   "rarity": "Rare",
-  "printing": "Holo or Reverse — check",
+  "printing": "Holofoil · Team Plasma",
   "lang": "EN",
   "condition": "Near Mint",
   "binder_page": null,
@@ -2763,5 +2763,25 @@
   "image": null,
   "tags": [],
   "search_string": "Maushold 146/128 30th Celebration"
+ },
+ {
+  "id": 162,
+  "name": "Leafeon ex",
+  "number": "200/187",
+  "set": "Terastal Festival ex (sv8a)",
+  "game": "pokemon",
+  "set_key": "sv8a-sar",
+  "rarity": "SAR",
+  "printing": "Holofoil",
+  "lang": "JP",
+  "condition": "Near Mint",
+  "binder_page": null,
+  "image": null,
+  "tags": [
+   "art",
+   "eevee",
+   "jp"
+  ],
+  "search_string": "Leafeon ex 200/187 sv8a"
  }
 ]
