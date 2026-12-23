@@ -2735,33 +2735,33 @@
  {
   "id": 160,
   "name": "Stufful",
-  "number": "154/191",
-  "set": "Surging Sparks",
+  "number": "154/132",
+  "set": "Mega Evolution",
   "game": "pokemon",
-  "set_key": "set-surging-sparks",
-  "rarity": null,
-  "printing": "Regular or Reverse Holo — check",
+  "set_key": "set-mega-evolution",
+  "rarity": "Illustration Rare",
+  "printing": "Holofoil",
   "lang": "EN",
   "condition": "Near Mint",
   "binder_page": null,
   "image": null,
   "tags": [],
-  "search_string": "Stufful 154/191 Surging Sparks"
+  "search_string": "Stufful 154/132 Mega Evolution"
  },
  {
   "id": 161,
   "name": "Maushold",
-  "number": "146/198",
-  "set": "Scarlet & Violet",
+  "number": "146/128",
+  "set": "30th Celebration",
   "game": "pokemon",
-  "set_key": "set-scarlet-violet",
-  "rarity": null,
-  "printing": "Regular or Reverse Holo — check",
+  "set_key": "set-30th-celebration",
+  "rarity": "Illustration Rare",
+  "printing": "Holofoil",
   "lang": "EN",
   "condition": "Near Mint",
   "binder_page": null,
   "image": null,
   "tags": [],
-  "search_string": "Maushold 146/198 Scarlet Violet"
+  "search_string": "Maushold 146/128 30th Celebration"
  }
 ]
