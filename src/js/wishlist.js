@@ -321,7 +321,7 @@ async function copyList() {
     : shownRows.filter((r) => !got.has(r.key));
   if (!rows.length) return;
   const text = listText(rows, {
-    title: state.budget != null ? `Poké TCG buy list (budget ${usd0(state.budget)})` : 'Poké TCG wishlist',
+    title: state.budget != null ? `MinTCG buy list (budget ${usd0(state.budget)})` : 'MinTCG wishlist',
     checkedDate: checked,
   });
   let ok = false;

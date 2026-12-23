@@ -20,7 +20,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const P = (...a) => path.join(ROOT, ...a);
 const BASE = 'https://tcgcsv.com/tcgplayer';
 const WRITE = process.argv.includes('--write');
-const UA = 'poke-tcg-tracker/1.0 (personal collection image sync)';
+const UA = 'mintcg/1.0 (personal collection image sync)';
 const OUT = P('images/sealed');
 
 const j = async (u, tries = 3) => {

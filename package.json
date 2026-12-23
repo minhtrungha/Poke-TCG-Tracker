@@ -1,5 +1,5 @@
 {
-  "name": "poke-tcg-tracker",
+  "name": "mintcg",
   "version": "1.0.0",
   "private": true,
   "description": "Static site for a personal Pok\u00e9mon card collection: portfolio, card database, set tracker and wishlist.",

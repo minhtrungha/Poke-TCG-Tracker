@@ -29,4 +29,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' })
        .end('<h1>404</h1><p>Run <code>npm run build</code> first.</p>');
   }
-}).listen(port, () => console.log(`\n  Poké TCG Tracker → http://localhost:${port}\n`));
+}).listen(port, () => console.log(`\n  MinTCG → http://localhost:${port}\n`));

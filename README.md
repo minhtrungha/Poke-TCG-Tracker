@@ -1,4 +1,4 @@
-# Poké TCG Tracker
+# MinTCG
 
 A static site for a personal trading-card collection — five pages, no framework,
 no backend. All data lives in `data/*.json`; card photos live in `images/`.
@@ -389,8 +389,3 @@ NEED chip — so you can see what you're hunting while it still reads clearly as
 market data (the ninth is hand-entered)
 (`node scripts/fetch-prices.mjs --write`). Values are estimates, not an
 appraisal.
-# Poke-TCG-Tracker
-# Poke-TCG-Tracker
-# Poke-TCG-Tracker
-# Poke-TCG-Tracker
-# Poke-TCG-Tracker

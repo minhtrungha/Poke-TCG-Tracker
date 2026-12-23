@@ -1,6 +1,6 @@
 /* ---- tokens ---- */
 /* ============================================================
-   Poké TCG Tracker — "sticker sky" theme
+   MinTCG — "sticker sky" theme
    Built from the owner's pastel sprite wallpapers: lavender →
    pink → peach sky, white die-cut stickers, Gengar-violet ink.
    Light: daytime pastel.  Dark: the same sky after dusk.
@@ -106,6 +106,9 @@ a{color:inherit}
   65%{transform:rotate(-6deg)} 82%{transform:rotate(3deg)}
 }
 .brand-txt{display:flex;flex-direction:column;line-height:1}
+/* "TCG" in the mint of the logo, a shade per theme so it stays readable */
+.brand-tcg{color:#0f7a52}
+:root[data-theme="dark"] .brand-tcg{color:#6fe3b0}
 .brand-sub{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
   color:var(--accent);margin-top:3px}
 .tabs{display:flex;gap:4px;flex:1;justify-content:center}

@@ -237,7 +237,7 @@ export function initChrome(active) {
   nav.innerHTML =
     `<a class="brand" href="index.html">
        <img class="brand-logo" src="img/logo.svg" alt="" width="30" height="30">
-       <span class="brand-txt">Poké TCG<span class="brand-sub">Tracker</span></span>
+       <span class="brand-txt"><span>Min<span class="brand-tcg">TCG</span></span><span class="brand-sub">Tracker</span></span>
      </a>` +
     `<nav class="tabs" aria-label="Main">` +
     pages.map(([h, l, d]) =>

@@ -1,4 +1,4 @@
-# Poké TCG Tracker — project brief
+# MinTCG — project brief
 
 Start-up context for a Claude Project working on this repo. Read this first.
 

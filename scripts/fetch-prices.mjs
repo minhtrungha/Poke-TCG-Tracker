@@ -27,7 +27,7 @@ const WRITE = process.argv.includes('--write');
 
 // Identify this script honestly. TCGCSV asks clients to send a User-Agent;
 // this names the tool, not the person running it.
-const UA = 'poke-tcg-tracker/1.0 (personal collection price sync)';
+const UA = 'mintcg/1.0 (personal collection price sync)';
 
 const j = async (u, tries = 3) => {
   for (let i = 1; i <= tries; i++) {

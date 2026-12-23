@@ -20,7 +20,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const P = (...a) => path.join(ROOT, ...a);
 const WRITE = process.argv.includes('--write');
-const UA = 'poke-tcg-tracker/1.0 (personal collection sprite sync)';
+const UA = 'mintcg/1.0 (personal collection sprite sync)';
 const DEX_URL = 'https://raw.githubusercontent.com/msikma/pokesprite/master/data/pokemon.json';
 const SPRITE_BASE = 'https://raw.githubusercontent.com/msikma/pokesprite/master/pokemon-gen8/regular';
 const OUT = P('images/sprites');
