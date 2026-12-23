@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /* Sanity checks on data/prices.json against data/cards.json.
 
-   Run after any price sync: node scripts/check-prices.mjs
-   Exits non-zero if something is wrong, so it can gate a deploy.
+   Run after any price sync: node scripts/check-prices.mjs --after-sync
+   Exits non-zero if something is wrong, so it can gate a deploy. Without
+   --after-sync (a deploy, a local check) a history total that no longer
+   matches the collection is only a warning: the collection may have changed
+   since the sync took its snapshot.
 */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -18,6 +21,8 @@ const games = JSON.parse(await readFile(P('data/games.json'), 'utf8'));
 const gameBy = new Map(games.map((g) => [g.key, g]));
 const gameOf = (r) => (r && r.game) || 'pokemon';
 
+// --after-sync: run by prices:write, straight after the sync wrote prices.json.
+const AFTER_SYNC = process.argv.includes('--after-sync');
 let fail = 0;
 const bad = (m) => { console.error(`✗ ${m}`); fail++; };
 const ok = (m) => console.log(`✓ ${m}`);
@@ -101,7 +106,15 @@ if (hist.length) {
   const last = hist[hist.length - 1];
   const expect = total + sealedTotal;
   if (last.date === prices.checked_date && Math.abs(last.total - expect) > 0.05) {
-    bad(`history total $${last.total} != computed $${expect.toFixed(2)} (cards $${total.toFixed(2)} + sealed $${sealedTotal.toFixed(2)})`);
+    const msg = `history total $${last.total} != computed $${expect.toFixed(2)} (cards $${total.toFixed(2)} + sealed $${sealedTotal.toFixed(2)})`;
+    // Straight after a sync both figures come from the same data, so a gap is
+    // the sync's own arithmetic going wrong. Anywhere else - a deploy, a local
+    // check - it only means the collection changed since: owning a card whose
+    // empty slot already had a price, or changing a sealed quantity, moves the
+    // total while the chart's point stays a snapshot until the next sync. That
+    // failed the deploy for adding Leafeon ex 200/187.
+    if (AFTER_SYNC) bad(msg);
+    else console.log(`! ${msg}: the collection changed since the last sync; the chart catches up at the next one`);
   } else if (last.date === prices.checked_date) {
     ok(`history total matches cards + sealed ($${expect.toFixed(2)})`);
   }
