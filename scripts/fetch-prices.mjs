@@ -75,6 +75,19 @@ const baseName = (s) => String(s).split(' - ')[0]
   .replace(/-/g, ' ')
   .replace(/\s+/g, ' ').trim().toLowerCase();
 
+/* Jumbo cards are oversized reprints that share the standard card's name and
+   number - TCGplayer files them under "Jumbo Cards" - and sell at their own
+   price. Espeon-GX SM35 matched both the promo ($34.88) and the jumbo
+   ($25.04), and was left unpriced as ambiguous. Unless the local record says
+   jumbo, prefer the standard card. Only a tie-break: when nothing but a jumbo
+   matches, it is kept, so no card loses its only match. */
+const isJumbo = (x) => /jumbo/i.test(`${x.group} ${x.name}`);
+const preferStandardSize = (pick, local) => {
+  if (pick.length < 2 || /jumbo/i.test(local)) return pick;
+  const std = pick.filter((x) => !isJumbo(x));
+  return std.length ? std : pick;
+};
+
 /* --- load local data -------------------------------------------------- */
 const cards = JSON.parse(await readFile(P('data/cards.json'), 'utf8'));
 const sets = JSON.parse(await readFile(P('data/sets.json'), 'utf8'));
@@ -215,6 +228,7 @@ for (const c of cards) {
     });
     if (plain.length) pick = plain;
   }
+  pick = preferStandardSize(pick, `${c.name} ${c.set} ${c.printing || ''}`);
   if (!pick.length) { misses.push(c); continue; }
   // A bare-number fallback can collide across sets, so when several products
   // share a name+number, prefer one whose TCGplayer group plausibly matches
@@ -302,6 +316,7 @@ for (const w of wants) {
     pick = cands.filter((x) => x.base === bare);
   }
   if (!pick.length) continue;
+  pick = preferStandardSize(pick, `${w.name} ${w.set}`);
   if (pick.length > 1) {
     const STOP2 = new Set(['the', 'and', 'ex', 'gx', 'pokemon', 'pokémon', 'card',
       'black', 'star', 'promos', 'promo', 'collection', 'set', 'sv', 'tcg']);
