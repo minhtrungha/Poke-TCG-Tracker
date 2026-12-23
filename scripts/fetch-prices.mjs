@@ -413,7 +413,18 @@ if (ambiguous.length) {
 }
 if (misses.length) {
   console.log(`\nno match (${misses.length}):`);
-  for (const m of misses.slice(0, 40)) console.log(`  ${m.name} ${m.number} [${m.lang}] - ${m.set}`);
+  for (const m of misses.slice(0, 40)) {
+    console.log(`  ${m.name} ${m.number} [${m.lang}] - ${m.set}`);
+    // Say why, so a miss can be fixed from this log alone: what the catalogue
+    // holds at that number, and where it lists a card of that name. One shows
+    // a wrong number or set, the other shows the catalogue naming it apart.
+    const idx = catOf(m, m.lang), want = baseName(m.name), k = numKey(m.number);
+    const at = (idx.get(k) || []).slice(0, 4).map((x) => `${x.name} (${x.group})`);
+    console.log(`      catalogue at ${k}: ${at.join('; ') || 'nothing'}`);
+    const named = [];
+    for (const [num, list] of idx) for (const x of list) if (x.base === want) named.push(`${num} ${x.group}`);
+    console.log(`      "${want}" is listed at: ${named.slice(0, 8).join('; ') || 'no number'}${named.length > 8 ? ` (+${named.length - 8} more)` : ''}`);
+  }
   if (misses.length > 40) console.log(`  ...and ${misses.length - 40} more`);
 }
 
