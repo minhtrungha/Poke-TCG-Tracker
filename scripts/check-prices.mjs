@@ -31,10 +31,36 @@ for (const c of cards) {
   if (typeof v === 'number') { priced++; total += v; }
   else unresolved.push(c);
 }
-if (unresolved.length) {
-  bad(`${unresolved.length} card(s) have no resolvable price`);
-  for (const c of unresolved.slice(0, 10)) console.error(`    ${c.id} ${c.name} ${c.number} (set_key=${c.set_key})`);
-} else ok(`all ${priced} cards resolve to a price ($${total.toFixed(2)})`);
+/* Only a card that LOST its price fails the check. That is what a broken
+   set_key or bucket looks like: a card the last sync priced (prices._prev)
+   that no longer resolves. A card with no price yet is normal - every card
+   starts that way on the day it is added, and some are simply not listed
+   upstream - so it is reported but does not fail. Failing on it used to stop
+   both the deploy and the whole price sync the moment a card was added, which
+   froze every other price on the site too. The Portfolio omits unpriced cards
+   by design. */
+// By card id when the sync recorded which cards it priced: that survives a
+// broken set_key, which a lookup by bucket cannot see past. Until a sync has
+// written _priced_ids, fall back to the previous sync's buckets.
+const pricedIds = Array.isArray(prices._priced_ids) ? new Set(prices._priced_ids) : null;
+const prev = prices._prev || {};
+const hadPrice = (c) => {
+  if (pricedIds) return pricedIds.has(c.id);
+  const k = c.set_key || nameKey.get(c.set);
+  return Boolean(k && prev[k] && typeof prev[k][c.number] === 'number');
+};
+const lost = unresolved.filter(hadPrice);
+const fresh = unresolved.filter((c) => !hadPrice(c));
+if (lost.length) {
+  bad(`${lost.length} card(s) lost the price they had at the last sync`);
+  for (const c of lost.slice(0, 10)) console.error(`    ${c.id} ${c.name} ${c.number} (set_key=${c.set_key})`);
+}
+if (fresh.length) {
+  console.log(`! ${fresh.length} card(s) not priced at the last sync (new since, or not listed upstream); the Portfolio omits them`);
+  for (const c of fresh.slice(0, 10)) console.log(`    ${c.id} ${c.name} ${c.number} (set_key=${c.set_key})`);
+}
+if (!unresolved.length) ok(`all ${priced} cards resolve to a price ($${total.toFixed(2)})`);
+else if (!lost.length) ok(`${priced} of ${cards.length} cards priced ($${total.toFixed(2)}); none lost a price`);
 
 /* the stamped/plain split must stay separate */
 const dupNums = new Map();

@@ -427,6 +427,12 @@ if (prices.checked_date && prices.checked_date !== today) {
   next._prev = prev;
 }
 next.checked_date = today;
+// The ids this sync priced. check-prices.mjs fails a card that was priced here
+// and no longer resolves - a broken set_key or bucket - while a card that was
+// never priced (new, or not listed upstream) only gets a warning. Keyed by id
+// because a broken set_key is exactly what would hide the card from a lookup
+// by bucket.
+next._priced_ids = hits.map((h) => h.c.id).sort((a, b) => a - b);
 next.sources = Object.fromEntries(
   Object.keys(out).map((k) => [k, 'TCGplayer market price via tcgcsv.com']));
 const hist = (prices.history || []).filter((h) => h.date !== today);
