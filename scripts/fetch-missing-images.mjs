@@ -198,6 +198,26 @@ if (missing.length) {
   if (missing.length > 25) console.log(`  ...and ${missing.length - 25} more`);
 }
 
+/* --- owned cards ----------------------------------------------------- */
+// The site shows a clean product image for every owned card, at the owner's
+// wish. The price sync records, in prices.json `_owned_art`, the picture of
+// the exact product each card was priced from, so the image always belongs to
+// the same product as the price. The owner's own photo (cards.json `image`)
+// stays as the fallback for a card no product image is found for.
+const owned = JSON.parse(await readFile(P('data/cards.json'), 'utf8'));
+let ownedArt = {};
+try { ownedArt = JSON.parse(await readFile(P('data/prices.json'), 'utf8'))._owned_art || {}; } catch {}
+const ownedMissing = [];
+for (const c of owned) {
+  const url = ownedArt[String(c.id)];
+  if (!url) { ownedMissing.push(c); continue; }
+  found.push({ kind: 'owned', id: c.id, name: c.name, number: c.number,
+    img: url.replace(/_\d+w\.jpg$/, '_400w.jpg'), file: `owned-c${String(c.id).padStart(3, '0')}.jpg` });
+}
+const ownedFound = found.filter((f) => f.kind === 'owned').length;
+console.log(`owned cards: ${owned.length}; product image for ${ownedFound}`);
+for (const c of ownedMissing) console.log(`  - ${c.id} ${c.name} ${c.number}: no product image recorded by the last price sync; ${c.image ? "the owner's photo is shown" : 'no image at all'}`);
+
 if (!WRITE) { console.log('\nDry run - nothing downloaded. Re-run with --write.'); process.exit(0); }
 
 /* --- download ------------------------------------------------------- */
@@ -208,8 +228,8 @@ for (const f of found) {
   const dest = path.join(OUT, f.file);
   // Key slots by the number EXACTLY as sets.json records it. normNum() turns
   // "SM146" into "SM 146", which the site then fails to look up.
-  const key = f.kind === 'slot'
-    ? `${f.setKey}|${String(f.number).trim().toUpperCase()}`
+  const key = f.kind === 'slot' ? `${f.setKey}|${String(f.number).trim().toUpperCase()}`
+    : f.kind === 'owned' ? `owned|${f.id}`
     : `want|${f.name}|${normNum(f.number)}`;
   if (existsSync(dest)) { map[key] = f.file; got++; continue; }
   try {

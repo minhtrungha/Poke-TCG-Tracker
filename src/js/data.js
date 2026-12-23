@@ -34,7 +34,21 @@ export async function loadAll() {
       out._err.push(f);
     }
   }));
+  // Product pictures for owned cards with no photo of the owner's own, keyed
+  // owned|<id> beside the wishlist art (see fetch-missing-images.mjs).
+  OWNED_ART = out['need-images'] || {};
   return out;
+}
+let OWNED_ART = {};
+/* The image for an owned card: the clean TCGplayer picture of the product it
+   is priced from, which the owner prefers to see; their own photo where no
+   product image was found; otherwise none. */
+export function ownedImage(card, { thumb = false } = {}) {
+  if (!card) return null;
+  const f = OWNED_ART[`owned|${card.id}`];
+  if (f) return { src: `images/need/${f}`, stock: true };
+  if (card.image) return { src: `${thumb ? 'images/thumbs' : 'images/cards'}/${card.image}`, stock: false };
+  return null;
 }
 
 /* --- prices --- */
@@ -159,10 +173,10 @@ export const pcUrl = (name, number, game) => {
 
 /* --- images --- */
 export function imgTag(card, { thumb = false, lazy = true } = {}) {
-  if (!card || !card.image) return NO_PHOTO;   // only owned cards come through here
-  const dir = thumb ? 'images/thumbs' : 'images/cards';
+  const im = ownedImage(card, { thumb });   // only owned cards come through here
+  if (!im) return NO_PHOTO;
   const alt = esc(`${card.name} ${card.number}`);
-  return `<img src="${dir}/${esc(card.image)}" alt="${alt}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+  return `<img src="${esc(im.src)}" alt="${alt}"${im.stock ? ' class="stock-art"' : ''}${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
 }
 
 /* Art for a card the owner does NOT own yet, from images/need/.
@@ -253,8 +267,9 @@ export function initChrome(active) {
   // Credits: sources and copyright, on every page.
   const cr = document.createElement('footer');
   cr.className = 'credits';
-  cr.innerHTML = `<p>Card photos are the owner's own. Images for cards not owned and for
-    sealed product are TCGplayer product shots via <a href="https://tcgcsv.com" target="_blank" rel="noopener">TCGCSV</a>;
+  cr.innerHTML = `<p>Card and sealed product images are TCGplayer product shots via
+    <a href="https://tcgcsv.com" target="_blank" rel="noopener">TCGCSV</a>, with the owner's own
+    photos where no product shot is found;
     prices are TCGplayer market estimates, not an appraisal. Species sprites from
     <a href="https://github.com/msikma/pokesprite" target="_blank" rel="noopener">PokéSprite</a>
     (code and data MIT; sprite images © Nintendo / Creatures Inc. / GAME FREAK Inc.).

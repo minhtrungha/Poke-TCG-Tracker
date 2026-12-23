@@ -2,7 +2,7 @@
    Pages hand it a list of items plus the index that was clicked; ‹ › and the
    arrow keys step through that same list. Native <dialog> gives focus
    trapping, Esc to close and the modal backdrop for free. */
-import { esc, usd, langBadge, tcgUrl, pcUrl, PLACEHOLDER, NO_PHOTO, gameOf, gameBadge } from './data.js';
+import { esc, usd, langBadge, tcgUrl, pcUrl, PLACEHOLDER, NO_PHOTO, gameOf, gameBadge, ownedImage } from './data.js';
 
 let dlg, list = [], at = 0, opener = null;
 /* History: opening the sheet from a click pushes one entry (#card=<id>) so
@@ -228,6 +228,7 @@ const tags = (t) => (t && t.length ? t.map((x) => `<span class="tag">${esc(x)}</
 
 export function ownedDetail(c, { price, checked, sprites, games } = {}) {
   const game = gameOf(c);
+  const im = ownedImage(c);
   return {
     id: `c${c.id}`,
     kind: 'owned',
@@ -236,7 +237,7 @@ export function ownedDetail(c, { price, checked, sprites, games } = {}) {
        so the sheet chips the game exactly when the rows behind it do. */
     gameChip: games ? ' ' + gameBadge(games, game) : '',
     subtitle: `${c.number} · ${c.set}`,
-    img: c.image ? `images/cards/${c.image}` : null,
+    img: im ? im.src : null,
     sprite: sprites && sprites[c.name],
     price,
     priceNote: typeof price === 'number' ? `TCGplayer market${checked ? ` · checked ${checked}` : ''}` : null,

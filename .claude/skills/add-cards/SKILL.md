@@ -64,11 +64,12 @@ wrong price later.
 
 ### 2. Save the photo
 
-**These are the user's own photos of their own cards.** Save the photo they
-supplied; do not download card art or product scans from TCGplayer,
-PriceCharting or anywhere else to stand in for it. (The site's design note is
-explicit: "No Pokémon official artwork — card images are the owner's own
-photos.") Use the listing sites for *prices and card details*, not for images.
+**The site shows TCGplayer's own product image for every owned card**, at the
+owner's request: they would rather see each card clearly than see their photo.
+The price sync fetches it on GitHub, taking the picture of the exact product
+the card is priced from, so you do not download or save card art yourself.
+A photo the user sends is still worth saving: it is the fallback for a card
+no product image is found for.
 
 - Save as `images/cards/c<id>.jpg`, zero-padded to three digits (`c179.jpg`),
   using the id you assign in step 3.
@@ -76,8 +77,8 @@ photos.") Use the listing sites for *prices and card details*, not for images.
   pocket views use it. Same filename.
 - Aim for ~800px wide, JPEG quality ~82. Existing images average ~200KB.
 - **Never overwrite an existing file.** If `c042.jpg` exists, that id is taken.
-- If there is no usable photo, set `"image": null`. The site renders a grey
-  card-back placeholder, which is a supported state (31 cards already use it).
+- If there is no photo, set `"image": null`. The card shows its product
+  image after the next price sync, and NO PHOTO only if none is found.
 
 A one-off convert, if you have Pillow:
 

@@ -219,8 +219,9 @@ the history but hides it from the want list.
 - `images/cards/c###.jpg` — ~800px wide, quality ~82.
 - `images/thumbs/c###.jpg` — 200px wide; used by the table and pocket views.
 
-Both use the card's zero-padded `id`. Cards with no photo use `"image": null` and
-render a placeholder, which is a normal state.
+Both use the card's zero-padded `id`. The site shows each owned card's
+TCGplayer product image instead (see below); these photos are the fallback for
+a card no product image is found for. A card with no photo uses `"image": null`.
 
 To add one by hand:
 
@@ -288,8 +289,10 @@ the workflow there.
 
 `fetch-missing-images` downloads product shots for cards you do **not** own —
 the empty set slots and the wishlist — into `images/need/`, and writes
-`data/need-images.json` mapping each slot to its file. Owned cards always keep
-your own photos; this never touches `images/cards/`.
+`data/need-images.json` mapping each slot to its file. It also fetches a
+product image for every owned card, the picture of the exact product the price
+sync priced it from, keyed `owned|<id>`. The site shows that in place of your
+photo, which stays as the fallback; this never touches `images/cards/`.
 
 It covers every game in `data/games.json`, matching each card only inside its
 own game's catalogue. You rarely need to run it yourself: the price sync runs it
@@ -359,7 +362,8 @@ Point Vercel or GitHub Pages at `dist/` with no build step beyond `npm run build
 ## Current state
 
 149 cards across binder pages p01–p20 · 16 tracked sets · 3 standalone wants ·
-9 sealed products across three games. Every card has its photo; no placeholders.
+9 sealed products across three games. Cards show TCGplayer product images, with
+the owner's photos as the fallback.
 
 **Holdings** (Nov 15, 2026): **$3,527.87** — cards $2,094.08 + sealed $1,433.79.
 By game: Pokémon $2,996.23 · Riftbound $475.00 · One Piece $56.64.

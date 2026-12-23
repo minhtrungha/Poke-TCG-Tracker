@@ -136,12 +136,15 @@ matched a photo one-to-one with nothing left over on either side — that
 correspondence is the strongest evidence the data is right, and is worth
 re-checking after any bulk change.
 
-Images: owned cards use the **owner's own photos** in `images/cards/` (plus
-200px thumbnails in `images/thumbs/`), named `c<id>.jpg`. Cards *not* owned use
-official product art in `images/need/`, shown desaturated behind a red **NEED**
-chip so a gap never reads as a filled pocket. The owner lifted the original
-"no official artwork" rule specifically for cards they do not own; **owned cards
-keep their own photos.**
+Images: every card shows **TCGplayer's product image**, at the owner's request
+(Dec 2026: "use the cleanest images online for everything"). For an owned card
+it is the picture of the exact product the card is priced from, fetched by the
+price sync into `images/need/owned-c<id>.jpg` and keyed `owned|<id>` in
+`data/need-images.json`. The owner's own photos stay in `images/cards/` (with
+200px thumbnails in `images/thumbs/`), named `c<id>.jpg`, as the fallback for a
+card no product image is found for. Cards *not* owned use product art in the
+same folder, shown desaturated behind a red **NEED** chip so a gap never reads
+as a filled pocket.
 
 ---
 

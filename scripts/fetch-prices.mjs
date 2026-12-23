@@ -150,6 +150,7 @@ for (const [gkey, g, lang, cat] of catJobs) {
       if (!k) continue;
       if (!byNum.has(k)) byNum.set(k, []);
       byNum.get(k).push({
+        img: p.imageUrl || null,
         name: p.name,
         base: baseName(p.name),
         group: g.name,
@@ -477,6 +478,14 @@ next.checked_date = today;
 // because a broken set_key is exactly what would hide the card from a lookup
 // by bucket.
 next._priced_ids = hits.map((h) => h.c.id).sort((a, b) => a - b);
+// The picture of the very product each owned card was priced from. The site
+// shows these clean product images for every owned card, the owner's own
+// photos only where none is found. fetch-missing-images.mjs downloads them,
+// so the image on a card can never belong to a different product than its
+// price - two products share Umbreon 64/116 at $31.58 and $178.23.
+next._owned_art = Object.fromEntries(hits
+  .filter((h) => h.chosen.img)
+  .map((h) => [String(h.c.id), h.chosen.img]));
 next.sources = Object.fromEntries(
   Object.keys(out).map((k) => [k, 'TCGplayer market price via tcgcsv.com']));
 const hist = (prices.history || []).filter((h) => h.date !== today);
