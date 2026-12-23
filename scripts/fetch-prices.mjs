@@ -195,6 +195,7 @@ const setBucket = (c) => {
   return g === DEFAULT_GAME ? `set-${slug}` : `${g}-${slug}`;
 };
 
+const variantNotes = [];
 for (const c of cards) {
   const idx = catOf(c, c.lang);
   // Candidate keys, most specific first. Promos are filed under bare digits
@@ -226,7 +227,20 @@ for (const c of cards) {
       const paren = String(x.name).match(/\(([^)]+)\)/g) || [];
       return paren.every((p) => localHas(p.replace(/[()]/g, '').split(/\s+/)[0]));
     });
-    if (plain.length) pick = plain;
+    if (plain.length) {
+      // This choice can move a card's price several-fold and was invisible:
+      // writing "Team Plasma" into the Plasma Freeze Umbreon's printing let a
+      // "(Team ...)" variant in on the word "Team" and took it from $31.58 to
+      // $178.23. Log every variant set aside at a very different price.
+      const ref = plain[0].market;
+      for (const x of pick) {
+        if (plain.includes(x) || !(ref > 0 && x.market > 0)) continue;
+        if (x.market / ref > 1.5 || ref / x.market > 1.5) {
+          variantNotes.push(`${c.id} ${c.name} ${c.number}: kept "${plain[0].name}" $${ref}; set aside "${x.name}" $${x.market}`);
+        }
+      }
+      pick = plain;
+    }
   }
   pick = preferStandardSize(pick, `${c.name} ${c.set} ${c.printing || ''}`);
   if (!pick.length) { misses.push(c); continue; }
@@ -399,6 +413,10 @@ if (sealed.length) {
 /* --- report ----------------------------------------------------------- */
 const total = hits.reduce((s, h) => s + h.chosen.market, 0);
 console.log(`\nmatched ${hits.length}/${cards.length} cards · unmatched ${misses.length}`);
+if (variantNotes.length) {
+  console.log(`\nvariant choices with a large price gap (${variantNotes.length}); a record that names a variant keeps it:`);
+  for (const v of variantNotes) console.log(`  ${v}`);
+}
 console.log(`collection value: $${total.toLocaleString('en-US', { maximumFractionDigits: 2 })}`);
 console.log('\ntop 12 by market price:');
 for (const h of [...hits].sort((a, b) => b.chosen.market - a.chosen.market).slice(0, 12)) {
