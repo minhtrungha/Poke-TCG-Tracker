@@ -5,10 +5,10 @@
   "set": "Mega Evolution",
   "game": "pokemon",
   "qty": 2,
-  "price_usd": 124.92,
+  "price_usd": 121.65,
   "image": "s001.jpg",
   "search_string": "Mega Evolution Elite Trainer Box Mega Lucario",
-  "price_checked": "Dec 21, 2026",
+  "price_checked": "Dec 23, 2026",
   "tcgplayer_id": 648394
  },
  {
@@ -31,10 +31,10 @@
   "set": "Mega Evolution",
   "game": "pokemon",
   "qty": 1,
-  "price_usd": 63.35,
+  "price_usd": 64.31,
   "image": "s003.jpg",
   "search_string": "Mega Evolution Booster Bundle",
-  "price_checked": "Dec 21, 2026",
+  "price_checked": "Dec 23, 2026",
   "tcgplayer_id": 644362
  },
  {
@@ -43,10 +43,10 @@
   "set": "Prismatic Evolutions",
   "game": "pokemon",
   "qty": 1,
-  "price_usd": 56.75,
+  "price_usd": 63.93,
   "image": "s004.jpg",
   "search_string": "Prismatic Evolutions Surprise Box",
-  "price_checked": "Dec 21, 2026",
+  "price_checked": "Dec 23, 2026",
   "tcgplayer_id": 593466
  },
  {
@@ -55,10 +55,10 @@
   "set": "Miscellaneous Cards & Products",
   "game": "pokemon",
   "qty": 6,
-  "price_usd": 48.32,
+  "price_usd": 48.24,
   "image": "s005.jpg",
   "search_string": "Team Rocket's Mewtwo ex Box",
-  "price_checked": "Dec 21, 2026",
+  "price_checked": "Dec 23, 2026",
   "tcgplayer_id": 625695
  },
  {
@@ -67,10 +67,10 @@
   "set": "Chaos Rising",
   "game": "pokemon",
   "qty": 2,
-  "price_usd": 37.71,
+  "price_usd": 38.63,
   "image": "s006.jpg",
   "search_string": "Chaos Rising Booster Bundle",
-  "price_checked": "Dec 21, 2026",
+  "price_checked": "Dec 23, 2026",
   "tcgplayer_id": 684456
  },
  {
@@ -79,9 +79,9 @@
   "set": "Riftbound Worlds Bundle 2026",
   "game": "riftbound",
   "qty": 1,
-  "price_usd": 197.8,
+  "price_usd": 191.28,
   "search_string": "Riftbound: Worlds Bundle 2026",
-  "price_checked": "Dec 21, 2026"
+  "price_checked": "Dec 23, 2026"
  },
  {
   "id": 8,
@@ -89,12 +89,12 @@
   "set": "T1 2025 Worlds Champion Bundles",
   "game": "riftbound",
   "qty": 1,
-  "price_usd": 215.91,
+  "price_usd": 205.28,
   "search_string": "T1 Worlds Champion Player Bundle",
   "price_note": "The Player Bundle, not the Signature Edition Bundle - they are separate products at very different prices.",
   "image": "s008.jpg",
   "tcgplayer_id": 716007,
-  "price_checked": "Dec 21, 2026"
+  "price_checked": "Dec 23, 2026"
  },
  {
   "id": 9,
@@ -102,11 +102,11 @@
   "set": "The Time of Battle",
   "game": "onepiece",
   "qty": 8,
-  "price_usd": 7.2,
+  "price_usd": 7.17,
   "search_string": "The Time of Battle Booster Pack",
   "price_note": "OP-16 single booster packs, not sleeved packs - sleeved is a separate, pricier product.",
   "image": "s009.jpg",
   "tcgplayer_id": 689341,
-  "price_checked": "Dec 21, 2026"
+  "price_checked": "Dec 23, 2026"
  }
 ]
