@@ -2731,5 +2731,37 @@
    "jp"
   ],
   "search_string": "Eevee 078/066 Crimson Haze"
+ },
+ {
+  "id": 160,
+  "name": "Stufful",
+  "number": "154/191",
+  "set": "Surging Sparks",
+  "game": "pokemon",
+  "set_key": "set-surging-sparks",
+  "rarity": null,
+  "printing": "Regular or Reverse Holo — check",
+  "lang": "EN",
+  "condition": "Near Mint",
+  "binder_page": null,
+  "image": null,
+  "tags": [],
+  "search_string": "Stufful 154/191 Surging Sparks"
+ },
+ {
+  "id": 161,
+  "name": "Maushold",
+  "number": "146/198",
+  "set": "Scarlet & Violet",
+  "game": "pokemon",
+  "set_key": "set-scarlet-violet",
+  "rarity": null,
+  "printing": "Regular or Reverse Holo — check",
+  "lang": "EN",
+  "condition": "Near Mint",
+  "binder_page": null,
+  "image": null,
+  "tags": [],
+  "search_string": "Maushold 146/198 Scarlet Violet"
  }
 ]
