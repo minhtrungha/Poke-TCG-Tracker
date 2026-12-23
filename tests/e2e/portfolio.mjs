@@ -5,6 +5,15 @@ import { mkdirSync, readFileSync } from 'node:fs';
 const B = process.argv[2] || (process.env.BASE || 'http://localhost:5144/');
 const out = process.argv[3]; mkdirSync(out, { recursive: true });
 const REAL = JSON.parse(readFileSync('data/prices.json', 'utf8'));
+/* Dates relative to today, in the format the sync writes ("Dec 03, 2026").
+   How stale the page calls its prices depends on the calendar, so a fixed date
+   here is a test that passes for a while and then fails on its own: Sep 20
+   stopped being 30-90 days old on Dec 19, and the real file's own date goes
+   stale 30 days after any sync. Each case states the age it is testing. */
+const daysAgo = (n) => new Date(Date.now() - n * 864e5)
+  .toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+// The page under test is served this copy, priced yesterday: the fresh state.
+REAL.checked_date = daysAgo(1);
 const CARDS = JSON.parse(readFileSync('data/cards.json', 'utf8'));
 const SEALED = JSON.parse(readFileSync('data/sealed.json', 'utf8'));
 /* Expected figures are computed from the data, not pinned to one sync: these
@@ -243,12 +252,12 @@ await b.send('Emulation.setTouchEmulationEnabled', { enabled: false });
 
 /* ============ 6. stale states ============ */
 await b.viewport(1440, 900);
-override = (j) => { j.checked_date = 'Sep 20, 2026'; return j; };
+override = (j) => { j.checked_date = daysAgo(45); return j; };    // 30-90 days: stale
 await go();
 let st = await b.ev(`(()=>{const h=document.getElementById('hero'); return {c:h.className, m:h.querySelector('.hero-meta').textContent.trim()}})()`);
 t('stale (>30 days): warning folded into the hero', /\bstale\b/.test(st.c) && !/very/.test(st.c) && /Prices may be out of date/.test(st.m) && /days ago/.test(st.m), `${st.c} | ${st.m}`);
 await b.shot(`${out}/desk-stale.png`);
-override = (j) => { j.checked_date = 'Jun 01, 2026'; return j; };
+override = (j) => { j.checked_date = daysAgo(200); return j; };   // over 90 days: very stale
 await go();
 st = await b.ev(`document.getElementById('hero').className`);
 t('very stale (>90 days): red state', /stale very/.test(st), st);
