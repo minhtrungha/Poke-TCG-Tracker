@@ -151,9 +151,21 @@ t('sprites still beside names', (await b.ev(`document.querySelectorAll('#out .na
 // 7. sealed
 await go('sealed.html');
 const s = await b.ev(`(()=>{const sh=document.querySelector('.sl-share'); return {share: sh && sh.querySelector('.stat-v').textContent, sub: sh && sh.querySelector('.stat-sub').textContent, rows:document.querySelectorAll('#out .sealed-row').length, head:document.getElementById('head').textContent.replace(/\\s+/g,' ').trim()}})()`);
-const hist = await b.ev(`fetch('data/prices.json').then(r=>r.json()).then(p=>p.history[p.history.length-1])`);
-const pct = Math.round(hist.sealed_total / hist.total * 100);
-t('sealed: share of holdings matches prices.json history', s.share === `${pct}%`, `${s.share} vs ${pct}% (${hist.sealed_total}/${hist.total}) · ${s.sub}`);
+/* Expected from the same live files the page loads: sealed over priced cards
+   plus sealed. This used to read the newest history point, a snapshot taken at
+   the last sync, and failed as soon as the collection changed after it (owning
+   Leafeon ex 200/187, whose empty slot was already priced). */
+const exp = await b.ev(`Promise.all(['prices','cards','sets','sealed'].map((f)=>fetch('data/'+f+'.json').then((r)=>r.json())))
+  .then(([P,C,S,X])=>{
+    const nk=new Map(S.map((x)=>[x.name,x.key]));
+    const n=(v)=>String(v??'').trim().toUpperCase().replace(/\\s+/g,' ');
+    let cards=0;
+    for(const c of C){const b=P[c.set_key||nk.get(c.set)]; if(!b||typeof b!=='object') continue;
+      for(const [k,v] of Object.entries(b)) if(n(k)===n(c.number)&&typeof v==='number'){cards+=v;break;}}
+    let sealed=0; for(const x of X) if(typeof x.price_usd==='number') sealed+=x.price_usd*(x.qty||1);
+    return {cards,sealed,pct:Math.round(sealed/(cards+sealed)*100)};})`);
+t('sealed: share of holdings is sealed over priced cards + sealed', s.share === `${exp.pct}%`,
+  `${s.share} vs ${exp.pct}% ($${exp.sealed.toFixed(2)} / $${(exp.cards + exp.sealed).toFixed(2)}) · ${s.sub}`);
 // One row per tracked product, and a share bar on each row that HAS a price:
 // an unpriced product (no upstream price row) deliberately renders no bar.
 const sealedJson = await b.ev(`fetch('data/sealed.json').then(r=>r.json())`);
