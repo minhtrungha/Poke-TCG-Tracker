@@ -2,7 +2,7 @@
    Pages hand it a list of items plus the index that was clicked; ‹ › and the
    arrow keys step through that same list. Native <dialog> gives focus
    trapping, Esc to close and the modal backdrop for free. */
-import { esc, usd, langBadge, tcgUrl, pcUrl, PLACEHOLDER, gameOf, gameBadge } from './data.js';
+import { esc, usd, langBadge, tcgUrl, pcUrl, PLACEHOLDER, NO_PHOTO, gameOf, gameBadge } from './data.js';
 
 let dlg, list = [], at = 0, opener = null;
 /* History: opening the sheet from a click pushes one entry (#card=<id>) so
@@ -114,9 +114,11 @@ const fact = ([k, v]) => (v == null || v === '' ? '' : `<dt>${esc(k)}</dt><dd>${
 
 function paint(dir = 0) {
   const it = list[at];
+  // Owned cards and sealed product are the owner's; anything else is wanted.
+  const empty = it.kind === 'owned' || it.kind === 'sealed' ? NO_PHOTO : PLACEHOLDER;
   const art = it.img
     ? `<img src="${esc(it.img)}" alt="${esc(it.title)}${it.number ? ' ' + esc(it.number) : ''}" decoding="async">`
-    : PLACEHOLDER;
+    : empty;
   const status = {
     owned: '<span class="dt-chip own">Owned</span>',
     need: '<span class="dt-chip need">Need</span>',
@@ -159,7 +161,7 @@ function paint(dir = 0) {
     </div></div>`;
   // A missing or broken image falls back to the Pokéball placeholder.
   const img = dlg.querySelector('.dt-art img');
-  if (img) img.addEventListener('error', () => { img.outerHTML = PLACEHOLDER; }, { once: true });
+  if (img) img.addEventListener('error', () => { img.outerHTML = empty; }, { once: true });
 }
 
 function show(items, i, from) {

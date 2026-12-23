@@ -1,5 +1,9 @@
 /* Shared data layer: loads the four JSON files and exposes helpers. */
-export const PLACEHOLDER = `<span class="ph" aria-label="Not owned yet"><svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+/* Card-shaped placeholder: a dashed outline and a Poke Ball over a short
+   label. Two of them, because "no picture" means different things: a card the
+   owner does not have yet, and a card they own but have not photographed. The
+   owned one must not read NOT YET, or a freshly filled set slot looks empty. */
+const placeholder = (label, aria) => `<span class="ph" aria-label="${aria}"><svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
   <rect x="2" y="2" width="96" height="136" rx="6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="7 5"/>
   <g transform="translate(50 58)" opacity=".5">
     <circle r="20" fill="none" stroke="currentColor" stroke-width="3.2"/>
@@ -7,8 +11,12 @@ export const PLACEHOLDER = `<span class="ph" aria-label="Not owned yet"><svg vie
     <line x1="-20" y1="0" x2="20" y2="0" stroke="currentColor" stroke-width="3.2"/>
     <circle r="6.2" fill="none" stroke="currentColor" stroke-width="3.2"/>
   </g>
-  <text x="50" y="100" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="currentColor" fill-opacity=".7" letter-spacing="1.2">NOT YET</text>
+  <text x="50" y="100" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="currentColor" fill-opacity=".7" letter-spacing="1.2">${label}</text>
 </svg></span>`;
+/* A card the owner does not have yet. */
+export const PLACEHOLDER = placeholder('NOT YET', 'Not owned yet');
+/* A card the owner has, with no photo of it on file. */
+export const NO_PHOTO = placeholder('NO PHOTO', 'Owned, no photo yet');
 
 const FILES = ['cards', 'sets', 'prices', 'wishlist', 'need-images', 'sealed', 'sprites', 'games'];
 
@@ -151,7 +159,7 @@ export const pcUrl = (name, number, game) => {
 
 /* --- images --- */
 export function imgTag(card, { thumb = false, lazy = true } = {}) {
-  if (!card || !card.image) return PLACEHOLDER;
+  if (!card || !card.image) return NO_PHOTO;   // only owned cards come through here
   const dir = thumb ? 'images/thumbs' : 'images/cards';
   const alt = esc(`${card.name} ${card.number}`);
   return `<img src="${dir}/${esc(card.image)}" alt="${alt}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
