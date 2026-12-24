@@ -159,7 +159,7 @@ function paint(dir = 0) {
       <div class="dt-links">${links}</div>
       ${nav}
     </div></div>`;
-  // A missing or broken image falls back to the Pokéball placeholder.
+  // A missing or broken image falls back to the leaf placeholder.
   const img = dlg.querySelector('.dt-art img');
   if (img) img.addEventListener('error', () => { img.outerHTML = empty; }, { once: true });
 }

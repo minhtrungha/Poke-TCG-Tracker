@@ -35,7 +35,7 @@ t('click shuts the ball before leaving', (await cls()).includes('ball-leave'));
 await waitFor(`location.pathname.endsWith('cards.html') && document.readyState!=='loading'`);
 const arrived = await b.ev(`document.documentElement.classList.contains('ball-arrive')`);
 t('next page arrives with ball-arrive (covered first paint)', arrived);
-t('sessionStorage flag consumed', (await b.ev(`sessionStorage.getItem('ptcg-ball')`)) === null);
+t('sessionStorage flag consumed', (await b.ev(`sessionStorage.getItem('mintcg-transition')`)) === null);
 const open = await waitFor(`!document.documentElement.className.includes('ball')`, 3000);
 t('ball opens and cleans up', open >= 0, `fully open ~${Date.now() - t0} ms after click`);
 t('page content rendered', (await b.ev(`document.querySelectorAll('#out .card, #out tr').length`)) > 10);

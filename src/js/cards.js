@@ -15,7 +15,7 @@ const DEFAULTS = { view: 'grid', set: 'all', game: 'all', lang: 'all', tag: 'all
                    sort: 'default', sortK: 'id', sortDir: 1 };
 const SORTS = ['default', 'recent', 'price-desc', 'price-asc', 'name', 'set', 'number'];
 const TABLE_KEYS = ['id', 'name', 'number', 'set', 'rarity', 'printing', 'lang', 'condition', 'binder_page', 'price'];
-const STORE = 'ptcg-cards-view';
+const STORE = 'mintcg-cards-view';
 // URL param name ↔ state key
 const PARAMS = { v: 'view', set: 'set', game: 'game', lang: 'lang', tag: 'tag', price: 'priced', q: 'q',
                  sort: 'sort', col: 'sortK', dir: 'sortDir' };

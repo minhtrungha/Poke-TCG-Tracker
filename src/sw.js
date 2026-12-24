@@ -2,14 +2,14 @@
    data and images. No dependencies; plain Service Worker API.
 
    Bump CACHE when the shell changes so old copies are evicted. */
-const CACHE = 'ptcg-v17';
+const CACHE = 'mintcg-v18';
 const SHELL = [
   'index.html', 'cards.html', 'sealed.html', 'sets.html', 'wishlist.html',
   'css/main.css', 'css/portfolio.css', 'css/browse.css', 'css/lists.css',
   'js/data.js', 'js/portfolio.js', 'js/cards.js', 'js/sealed.js', 'js/sets.js',
   'js/wishlist.js', 'js/chart.js', 'js/detail.js',
-  'img/logo.svg', 'img/favicon.svg', 'img/icon-192.png', 'img/bg-wide.webp', 'img/bg-portrait.webp', 'img/bg-wide-green.webp', 'img/bg-portrait-green.webp',
-  'img/icon-512.png', 'img/icon-maskable-192.png', 'img/icon-maskable-512.png',
+  'img/logo.svg', 'img/mintcg.svg', 'img/mintcg-32.png', 'img/mintcg-192.png', 'img/bg-wide.webp', 'img/bg-portrait.webp', 'img/bg-wide-green.webp', 'img/bg-portrait-green.webp',
+  'img/mintcg-512.png', 'img/mintcg-maskable-192.png', 'img/mintcg-maskable-512.png',
   'manifest.webmanifest',
   'data/cards.json', 'data/sets.json', 'data/prices.json',
   'data/wishlist.json', 'data/sealed.json', 'data/need-images.json', 'data/sprites.json',

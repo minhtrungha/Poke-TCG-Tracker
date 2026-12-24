@@ -1,15 +1,15 @@
 /* Shared data layer: loads the four JSON files and exposes helpers. */
-/* Card-shaped placeholder: a dashed outline and a Poke Ball over a short
+/* Card-shaped placeholder: a dashed outline and a mint leaf over a short
    label. Two of them, because "no picture" means different things: a card the
    owner does not have yet, and a card they own but have not photographed. The
    owned one must not read NOT YET, or a freshly filled set slot looks empty. */
 const placeholder = (label, aria) => `<span class="ph" aria-label="${aria}"><svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
   <rect x="2" y="2" width="96" height="136" rx="6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <g transform="translate(50 58)" opacity=".5">
-    <circle r="20" fill="none" stroke="currentColor" stroke-width="3.2"/>
-    <path d="M-20 0a20 20 0 0 1 40 0z" fill="currentColor" fill-opacity=".22"/>
-    <line x1="-20" y1="0" x2="20" y2="0" stroke="currentColor" stroke-width="3.2"/>
-    <circle r="6.2" fill="none" stroke="currentColor" stroke-width="3.2"/>
+  <g transform="translate(50 56) rotate(32)" opacity=".5">
+    <path d="M0 -25 C 13 -17 17 -2 9 11 C 6 16 3 19 0 21 C -3 19 -6 16 -9 11 C -17 -2 -13 -17 0 -25 Z"
+      fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 -17 L0 29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M0 -3 L8 -10 M0 7 L9 0 M0 -3 L-8 -10 M0 7 L-9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
   </g>
   <text x="50" y="100" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="800" fill="currentColor" fill-opacity=".7" letter-spacing="1.2">${label}</text>
 </svg></span>`;
@@ -180,7 +180,7 @@ export function imgTag(card, { thumb = false, lazy = true } = {}) {
 }
 
 /* Art for a card the owner does NOT own yet, from images/need/.
-   Falls back to the Pokeball placeholder when no product image was found. */
+   Falls back to the leaf placeholder when no product image was found. */
 export function needImg(map, key, label) {
   const f = map && map[key];
   if (!f) return PLACEHOLDER;
@@ -215,7 +215,7 @@ export function eeveeRank(name) {
 
 /* --- theme + nav (shared chrome) --- */
 export function initChrome(active) {
-  const KEY = 'ptcg-theme';
+  const KEY = 'mintcg-theme';
   const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (_) {}
@@ -303,7 +303,7 @@ export function initChrome(active) {
     .catch(() => {});
 
   // Palette: purple (default) or green. Independent of light/dark.
-  const PKEY = 'ptcg-palette';
+  const PKEY = 'mintcg-palette';
   const palBtn = document.getElementById('palBtn');
   const BAR = { purple: ['#e9e1fe', '#17121f'], green: ['#d6f3dd', '#0f1913'] };
   const setPal = (p, save) => {
@@ -358,9 +358,9 @@ function initBackToTop() {
   });
 }
 
-/* Pokéball page transition. Clicking a link to another of the five pages
-   snaps the ball shut, then navigates; the next page's inline <head> script
-   sees the flag and the ball pops open in CSS. Modified clicks, new-tab links,
+/* Mint page transition. Clicking a link to another of the five pages
+   snaps the two halves shut, then navigates; the next page's inline <head>
+   script sees the flag and they pop open in CSS. Modified clicks, new-tab links,
    other sites and reduced-motion users get plain navigation. */
 const PAGES = new Set(['index.html', 'cards.html', 'sealed.html', 'sets.html', 'wishlist.html']);
 const pageOf = (u) => u.pathname.split('/').pop() || 'index.html';
@@ -382,7 +382,7 @@ function initTransitions() {
     }
     if (reduce.matches || d.classList.contains('ball-leave')) return;
     e.preventDefault();
-    try { sessionStorage.setItem('ptcg-ball', '1'); } catch (_) {}
+    try { sessionStorage.setItem('mintcg-transition', '1'); } catch (_) {}
     d.classList.remove('ball-arrive');
     void d.offsetWidth;                 // restart the animation cleanly
     d.classList.add('ball-leave');
@@ -391,7 +391,7 @@ function initTransitions() {
 }
 
 /* Wishlist "Got it" state, shared across tabs via localStorage. */
-const GOT_KEY = 'ptcg-got';
+const GOT_KEY = 'mintcg-got';
 export function getGot() {
   try { return new Set(JSON.parse(localStorage.getItem(GOT_KEY) || '[]')); }
   catch (_) { return new Set(); }

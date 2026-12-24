@@ -7,8 +7,8 @@ initChrome('sealed.html');
 const el = (id) => document.getElementById(id);
 let items = [], shownRows = [], cardsTotal = null, gi = null, gamesPresent = [];
 const SORTS = ['value', 'unit', 'qty', 'name'];
-const SORT_KEY = 'ptcg-sealed-sort';
-const GAME_KEY = 'ptcg-sealed-game';
+const SORT_KEY = 'mintcg-sealed-sort';
+const GAME_KEY = 'mintcg-sealed-game';
 const state = { sort: 'value', game: 'all' };
 
 function loadState() {

@@ -12,7 +12,7 @@ for (const w of [390, 360]) {
   for (const theme of ['light', 'dark']) for (const pal of ['purple', 'green']) {
     for (const p of ['index', 'cards', 'sealed', 'sets', 'wishlist']) {
       await b.send('Page.navigate', { url: B + p + '.html' }); await sleep(400);
-      await b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+      await b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
       await b.send('Page.navigate', { url: B + p + '.html' }); await sleep(1600);
       const r = await b.ev(`(()=>{
         const W = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth;

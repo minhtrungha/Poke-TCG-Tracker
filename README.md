@@ -303,7 +303,7 @@ now. Pictures already saved are kept, so only new wants download anything, and
 a failed art step never stops the prices.
 
 Not every card is found: McDonald's 2021 and Delta Species δ cards are named
-differently on TCGplayer, so they keep the Pokéball placeholder.
+differently on TCGplayer, so they keep the leaf placeholder.
 
 ```bash
 node scripts/fetch-sealed-images.mjs --write   # product shots for data/sealed.json
@@ -318,6 +318,19 @@ A sealed product with no TCGCSV price row can carry a hand-entered price:
 `"price_usd"`, `"price_source": "manual"` and a `"price_note"` saying where it
 came from. `prices:write` keeps and counts it, and replaces it automatically once
 the feed has a real price.
+
+## Brand
+
+MinTCG's logo is a cartoon mint leaf, drawn by `scripts/make-logo.py` rather
+than by hand so its teeth stay even. `src/img/logo.svg` (the nav) and
+`src/img/mintcg.svg` (the browser tab) are the leaf alone; the app icons
+`src/img/mintcg-*.png` put it on a soft mint tile, and the maskable ones keep it
+inside the area launchers never crop. `src/img/mintcg-32.png` is the tab icon for
+browsers that cannot show an SVG one, such as Safari. The script's header says
+how to regenerate them.
+
+Icon files get a new name when the artwork changes: browsers cache a tab icon
+hard and by its address, so a new picture under an old name may never show.
 
 ## Wallpapers and palettes
 
@@ -383,7 +396,7 @@ price sync. It draws a marker for the first point and a line from the second on.
 
 **Missing cards** show the real card art, desaturated and dimmed, with a red
 NEED chip — so you can see what you're hunting while it still reads clearly as
-"not owned". Cards with no product image fall back to a Pokéball placeholder.
+"not owned". Cards with no product image fall back to a leaf placeholder.
 
 **Prices:** all 149 cards and 8 of 9 sealed products are priced from TCGplayer
 market data (the ninth is hand-entered)

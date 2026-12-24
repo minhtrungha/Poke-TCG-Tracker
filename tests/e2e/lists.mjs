@@ -61,10 +61,10 @@ t('empty-state Clear filters restores the list', (await count()) === all && (awa
 
 // 2. Got-it on two items, then copy list excludes them
 await realClick('#out .wl-row [data-got]'); await sleep(200);
-const gotKey = await b.ev(`JSON.parse(localStorage.getItem('ptcg-got'))[0]`);
+const gotKey = await b.ev(`JSON.parse(localStorage.getItem('mintcg-got'))[0]`);
 t('Got-it still toggles without opening the sheet', !!gotKey && !(await b.ev(`!!document.querySelector('dialog.dt[open]')`)), gotKey);
 await b.ev(`document.getElementById('fSrc').value='want'; document.getElementById('fSrc').dispatchEvent(new Event('change'))`); await sleep(200);
-const wantRows = await b.ev(`(()=>{const got=new Set(JSON.parse(localStorage.getItem('ptcg-got')||'[]'));
+const wantRows = await b.ev(`(()=>{const got=new Set(JSON.parse(localStorage.getItem('mintcg-got')||'[]'));
   return [...document.querySelectorAll('#out [data-i]')].length})()`);
 await b.ev(`document.getElementById('fSrc').value='all'; document.getElementById('fSrc').dispatchEvent(new Event('change'))`); await sleep(200);
 await b.ev(`document.getElementById('q').value='pikachu'; document.getElementById('q').dispatchEvent(new Event('input'))`); await sleep(200);
@@ -253,11 +253,11 @@ t('Pokéball transition still fires', (await b.ev(`document.documentElement.clas
 await sleep(1500);
 
 // 9. screenshots + mobile checks
-await b.ev(`localStorage.removeItem('ptcg-wish-ui'); localStorage.setItem('ptcg-got', JSON.stringify([]))`);
+await b.ev(`localStorage.removeItem('mintcg-wish-ui'); localStorage.setItem('mintcg-got', JSON.stringify([]))`);
 for (const [vw, vh, mob, tag] of [[1440, 900, false, 'desk'], [390, 844, true, 'mob']]) {
   await b.viewport(vw, vh, mob, mob ? 2 : 1);
   for (const pal of ['purple', 'green']) for (const theme of ['light', 'dark']) {
-    await b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+    await b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
     await go('wishlist.html?budget=60&max=10', 1600);
     await b.shot(`${out}/wishlist-${tag}-${pal}-${theme}.png`);
     if (mob) t(`[${pal}/${theme}] wishlist: no sideways scroll at 390`, await b.ev(`document.documentElement.scrollWidth<=innerWidth`));
@@ -272,7 +272,7 @@ for (const [vw, vh, mob, tag] of [[1440, 900, false, 'desk'], [390, 844, true, '
   }
 }
 // toast screenshot
-await b.viewport(1440, 900); await b.ev(`localStorage.setItem('ptcg-theme','light'); localStorage.setItem('ptcg-palette','purple')`);
+await b.viewport(1440, 900); await b.ev(`localStorage.setItem('mintcg-theme','light'); localStorage.setItem('mintcg-palette','purple')`);
 await go('wishlist.html?q=eevee');
 await b.send('Browser.grantPermissions', { permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'], origin: new URL(process.env.BASE || 'http://localhost:5144/').origin });
 await realClick('#copyBtn'); await sleep(350);

@@ -75,7 +75,7 @@ t('card TCGplayer link still opens directly, no sheet', r.prevented === false &&
 await b.send('Page.navigate', { url: B + 'wishlist.html' }); await sleep(1300);
 await click('#out .wl-row [data-got]'); await sleep(300);
 t('wishlist "Got it" button toggles without opening the sheet', !(await isOpen()) && (await b.ev(`document.querySelector('#out .wl-row.got')!==null`)));
-await b.ev(`localStorage.removeItem('ptcg-got')`);
+await b.ev(`localStorage.removeItem('mintcg-got')`);
 // keyboard: Tab to a card's hit button and press Enter
 await b.send('Page.navigate', { url: B + 'cards.html' }); await sleep(1300);
 await b.ev(`document.querySelector('#out .card-hit').focus()`);

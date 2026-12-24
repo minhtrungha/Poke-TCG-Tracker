@@ -6,7 +6,7 @@ const B = (process.env.BASE || 'http://localhost:5144/');
 const b = await launch();
 let pass = 0, fail = 0;
 const t = (n, ok, x = '') => { ok ? pass++ : fail++; console.log(`${ok ? '✓' : '✗'} ${n}${x ? '  — ' + x : ''}`); };
-const set = (theme, pal) => b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+const set = (theme, pal) => b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
 
 await b.viewport(1440, 900);
 await b.send('Page.navigate', { url: B + 'index.html' }); await sleep(800);
@@ -17,7 +17,7 @@ const before = await b.ev(`getComputedStyle(document.documentElement).getPropert
 await b.ev(`document.getElementById('palBtn').click()`); await sleep(400);
 const after = await b.ev(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`);
 t('leaf button switches to green', (await b.ev(`document.documentElement.dataset.palette`)) === 'green', `${before} → ${after}`);
-t('choice is saved', (await b.ev(`localStorage.getItem('ptcg-palette')`)) === 'green');
+t('choice is saved', (await b.ev(`localStorage.getItem('mintcg-palette')`)) === 'green');
 t('button label says what it does next', /purple/.test(await b.ev(`document.getElementById('palBtn').getAttribute('aria-label')`)));
 t('browser bar colour follows', (await b.ev(`document.querySelector('meta[name=theme-color]').content`)) === '#d6f3dd');
 await b.send('Page.navigate', { url: B + 'cards.html' }); await sleep(1500);

@@ -5,7 +5,7 @@
    pink → peach sky, white die-cut stickers, Gengar-violet ink.
    Light: daytime pastel.  Dark: the same sky after dusk.
    --ball-red is the theme's pop colour (berry pink) — the real
-   Pokéball red only appears in the logo and page transition.
+   red was the old Pokéball logo; the brand is now mint green.
    ============================================================ */
 :root{
   --bg:#f1ebfd; --bg-elev:#ffffff; --bg-elev2:#f5f0fc;
@@ -574,24 +574,24 @@ h1,.sub,.sec-h,.count,.foot,.credits{
 h1{color:var(--fg)}
 
 /* ============================================================
-   Pokéball page transition — the whole screen is the ball.
-   Leaving (html.ball-leave): red and white halves snap shut over the
-   page. Arriving (html.ball-arrive, set by the inline <head> script so
+   Mint page transition — the whole screen closes like a tin.
+   Leaving (html.ball-leave): a mint lid and a white base snap shut over
+   the page. Arriving (html.ball-arrive, set by the inline <head> script so
    the first paint is already covered): the halves split from the middle
-   and slide away. The centre button is drawn like the anime ball: silver
-   face, thin inner ring, light-grey ring, dark housing on a dark seam.
+   and slide away. The centre button carries the leaf logo on a white face,
+   inside mint rings and a navy housing on a dark green seam.
    Opening is pure CSS, so a JS failure can never leave a page hidden.
    Skipped entirely under prefers-reduced-motion.
    ============================================================ */
 :root{
-  --ball-top:linear-gradient(180deg,#ff7a86,#ee4a5c 70%,#e23e52);
-  --ball-bot:linear-gradient(180deg,#ffffff,#eeeaf6);
-  --ball-ink:#2a2137; --ball-seam:#4a4858;
-  --btn-face:clamp(13px,2.1vmin,20px);   /* silver face */
-  --btn-line:clamp(15px,2.4vmin,23px);   /* thin ring */
-  --btn-ring:clamp(23px,3.6vmin,34px);   /* light grey ring */
-  --btn-house:clamp(36px,5.6vmin,52px);  /* dark housing */
-  --btn-edge:clamp(39px,6vmin,56px);     /* ink outline */
+  --ball-top:linear-gradient(180deg,#7ae8b8,#34c48a 70%,#1fa874);
+  --ball-bot:linear-gradient(180deg,#ffffff,#eef9f3);
+  --ball-ink:#1d2150; --ball-seam:#1f6e4b;
+  --btn-face:clamp(18px,2.8vmin,26px);   /* white face, carries the leaf */
+  --btn-line:clamp(20px,3.1vmin,29px);   /* thin ring */
+  --btn-ring:clamp(28px,4.3vmin,40px);   /* mint ring */
+  --btn-house:clamp(40px,6.2vmin,58px);  /* navy housing */
+  --btn-edge:clamp(43px,6.6vmin,62px);   /* ink outline */
   --seam:clamp(7px,1vmin,10px);
   --ball-mid:50vh;
 }
@@ -601,17 +601,19 @@ html.ball-leave::before,html.ball-leave::after{
   content:"";position:fixed;left:0;right:0;height:var(--ball-mid);z-index:1000;pointer-events:none;
   will-change:transform;
 }
-/* top half: red dome + dark seam, and the WHOLE button, which belongs to the
+/* top half: mint lid + dark seam, and the WHOLE button, which belongs to the
    lid. The box runs past the middle by the button's radius so the lower half
    of the button can overhang the white half; the red and the seam stop at the
    middle (sized layers), and the lid sits above the bottom half. */
 html.ball-arrive::before,html.ball-leave::before{
   top:0;z-index:1001;height:calc(var(--ball-mid) + var(--btn-edge));
   background:
+    url(../img/logo.svg) center bottom calc(var(--btn-edge) - var(--btn-face) * .9) /
+      calc(var(--btn-face) * 1.8) calc(var(--btn-face) * 1.8) no-repeat,
     radial-gradient(circle at 50% calc(100% - var(--btn-edge)),
-      #ffffff 0, #ececf2 calc(var(--btn-face) * .55), #cfcfda var(--btn-face),
-      #a6a6b6 var(--btn-face) var(--btn-line),
-      #dcdce6 var(--btn-line) var(--btn-ring),
+      #ffffff 0, #ffffff calc(var(--btn-face) * .7), #effaf4 var(--btn-face),
+      #9fdcbd var(--btn-face) var(--btn-line),
+      #dff5e8 var(--btn-line) var(--btn-ring),
       var(--ball-seam) var(--btn-ring) var(--btn-house),
       var(--ball-ink) var(--btn-house) var(--btn-edge),
       transparent calc(var(--btn-edge) + .5px)) 0 0/100% 100% no-repeat,

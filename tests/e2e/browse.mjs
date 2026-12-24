@@ -134,7 +134,7 @@ await b.ev(`localStorage.clear()`);
 
 /* ---------- Sets ---------- */
 await go('sets.html');
-await b.ev(`localStorage.removeItem('ptcg-sets-view')`); await go('sets.html');
+await b.ev(`localStorage.removeItem('mintcg-sets-view')`); await go('sets.html');
 const nSets = await b.ev(`document.querySelectorAll('#out section.set').length`);
 const nOv = await b.ev(`document.querySelectorAll('#overview .ov').length`);
 t('overview: one chip per set', nOv === nSets && nSets > 5, `${nOv}/${nSets}`);
@@ -208,7 +208,7 @@ for (const [vw, vh, mob, tag] of [[1440, 900, false, 'desk'], [390, 844, true, '
   await b.viewport(vw, vh, mob, mob ? 2 : 1);
   for (const [theme, pal] of [['light', 'purple'], ['dark', 'purple'], ['light', 'green'], ['dark', 'green']]) {
     await go('index.html', 300);
-    await b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+    await b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
     for (const p of ['cards.html?lang=EN&sort=price-desc', 'sets.html']) {
       await go(p, 1500);
       if (p.startsWith('cards')) { await b.ev(`document.getElementById('q').value='';`); }
@@ -225,7 +225,7 @@ for (const [vw, vh, mob, tag] of [[1440, 900, false, 'desk'], [390, 844, true, '
 // contrast of new text against its own background
 await b.viewport(1440, 900);
 for (const [theme, pal] of [['light', 'purple'], ['dark', 'purple'], ['light', 'green'], ['dark', 'green']]) {
-  await b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+  await b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
   for (const [page, sels] of [['sets.html', ['.ov-t', '.ov-n', '.set-cost', '.set-cost.done', '.set-cost.none', '#toggleAll']],
                               ['cards.html?lang=JP', ['#clearF', '.kbd-hint']]]) {
     await go(page, 1300);

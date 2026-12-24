@@ -198,7 +198,7 @@ directory, or you will sweep in `.ssh/`, `.netrc` and more.
 - **15 of 111 wanted cards unpriced**, and 11 missing slots have no art — the
   McDonald's 2021 and Delta Species δ cards are named differently upstream
   (`Espeon δ` vs TCGplayer's own spelling), so neither price nor image resolves.
-  They fall back to the Pokéball placeholder, which is a supported state.
+  They fall back to the leaf placeholder, which is a supported state.
 - **Paradox Fury Premium Collection** has no upstream price row (TCGCSV lists product
   575185 with no price). Its $82.20 is hand-entered from TCGplayer's own page and
   marked `"price_source": "manual"` in `data/sealed.json`; `fetch-prices` keeps and

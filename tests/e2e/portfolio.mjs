@@ -80,7 +80,7 @@ const errs = [];
 
 const go = async (theme = 'light', pal = 'purple') => {
   await b.send('Page.navigate', { url: B + 'index.html' }); await sleep(250);
-  await b.ev(`localStorage.setItem('ptcg-theme','${theme}'); localStorage.setItem('ptcg-palette','${pal}')`);
+  await b.ev(`localStorage.setItem('mintcg-theme','${theme}'); localStorage.setItem('mintcg-palette','${pal}')`);
   await b.send('Page.navigate', { url: B + 'index.html' }); await sleep(1500);
 };
 const box = (sel) => b.ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)}); if(!e) return null; const r=e.getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}})()`);

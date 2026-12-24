@@ -7,7 +7,7 @@ initChrome('sets.html');
 const el = (id) => document.getElementById(id);
 
 /* lang / pocket filter / set order / collapsed sets — remembered per browser */
-const STORE = 'ptcg-sets-view';
+const STORE = 'mintcg-sets-view';
 const DEFAULTS = { lang: 'all', only: 'all', order: 'default', collapsed: [] };
 const state = { ...DEFAULTS, collapsed: new Set() };
 let sets = [], byId = new Map(), px = null, needMap = {};

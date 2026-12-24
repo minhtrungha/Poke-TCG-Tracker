@@ -9,7 +9,7 @@ const el = (id) => document.getElementById(id);
 
 /* ---- state: defaults < saved (localStorage) < URL query ---- */
 const DEFAULTS = { sort: 'set', max: null, src: 'all', group: true, hideGot: false, view: 'list', budget: null, q: '' };
-const SAVE_KEY = 'ptcg-wish-ui';
+const SAVE_KEY = 'mintcg-wish-ui';
 const state = { ...DEFAULTS };
 const SORTS = ['set', 'cheap', 'exp', 'name'], SRCS = ['all', 'set', 'want'], VIEWS = ['list', 'cards'];
 const num = (v) => { const n = parseFloat(v); return isFinite(n) && n >= 0 ? n : null; };
@@ -122,7 +122,7 @@ let gi = null, gamesPresent = [];
   el('copyBtn').addEventListener('click', copyList);
 
   // Keep tabs in sync.
-  addEventListener('storage', (e) => { if (e.key === 'ptcg-got') { got = getGot(); render(); } });
+  addEventListener('storage', (e) => { if (e.key === 'mintcg-got') { got = getGot(); render(); } });
   render();
 })();
 
